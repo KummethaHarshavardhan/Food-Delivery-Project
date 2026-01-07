@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>HARSHA Pickles</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <style>
+            h3 {
+                text-align: center;
+                font-size: 25px;
+            }
+            #dis {
+                background-color: rgb(234, 239, 141);
+                margin-top: 80px;
+            }
+            #navbar {
+                background-color: #eec395;
+            }
+            .product-container {
+                display: flex;
+                gap: 40px;
+                margin-left: 300px;
+                margin-top: 100px;
+            }
+            .product {
+                background-color: white;
+                width: 250px;
+                height: 300px;
+                border-radius: 10px;
+                box-shadow: 0 2px 8px;
+                padding: 10px;
+                text-align: center;
+                transition: box-shadow 0.3s ease;
+            }
+            .product img {
+                width: 250px;
+                height: 200px;
+                border-radius: 8px;
+                object-fit: cover;
+            }
+            .product:hover {
+                box-shadow: -20px 0 20px -10px black, 20px 0 20px -10px black;
+            }
+            pre a {
+                text-decoration: none;
+                color: black;
+                font-size: 20px;
+            }
+            
+            pre a:hover {
+                text-decoration: underline;
+                text-decoration-color: blue;
+            }
+            #navbar{
+                background-color: rgb(181, 250, 108);
+            }
+            #navbar a{
+                 text-decoration: none;
+                 color: rgb(16, 16, 16);
+            }
+        </style>
+    </head>
+    <body>
+        <div id="div">&#128222 Contact-No : 040-23597777, email: response@harshafoods.com 
+        </div>
+        <h1 style="margin: 0;">WELCOME TO HOME FOODS</h1>
+        <h2 style="margin: 0;">This is PRODUCT page</h2>
+
+        <nav id="navbar"><br><br>
+            <a href="{{ url_for('home') }}" style="margin-left: 400px;">Home page</a>
+            <a href="{{ url_for('about') }}" style="margin-left: 150px;">About us</a>
+            <a href="{{ url_for('product') }}" style="margin-left: 150px;">Product</a>
+            <a href="{{ url_for('contact') }}" style="margin-left: 150px;">Contact</a><br><br>
+        </nav><br><br>
+
+
+        <div class="product-container">
+            <div class="product">
+                <a href="{{ url_for('veg_pickle') }}">
+                    <img src="{{ url_for('static', filename='images/veg.png') }}" alt="Veg Pickle">
+                </a>
+                <h3>Veg Pickle</h3>
+            </div>
+            <div class="product">
+                <a href="{{ url_for('non_veg_pickle') }}">
+                    <img src="{{ url_for('static', filename='images/nonveg.png') }}" alt="Non-Veg Pickle">
+                </a>
+                <h3>Non-Veg Pickle</h3>
+            </div>
+            <div class="product">
+                <a href="{{ url_for('masalas') }}">
+                    <img src="{{ url_for('static', filename='images/masalas.png') }}" alt="Masalas">
+                </a>
+                <h3>Masalas</h3>
+            </div>
+        </div>
+
+        <div class="product-container">
+            <div class="product">
+                <a href="{{ url_for('sweets') }}">
+                    <img src="{{ url_for('static', filename='images/sweets.png') }}" alt="Sweets">
+                </a>
+                <h3>Sweets</h3>
+            </div>
+            <div class="product">
+                <a href="{{ url_for('snacks') }}">
+                    <img src="{{ url_for('static', filename='images/snacks.png') }}" alt="Snacks">
+                </a>
+                <h3>Snacks</h3>
+            </div>
+            <div class="product">
+                <a href="{{ url_for('product') }}">
+                    <p style="font-size: 20px;">+</p><br>
+                    <p style="font-size: 20px;">ADD</p>
+                </a>
+            </div>
+        </div>
+
+        <div id="dis" style="display: flex; align-items: center; gap:20px;">
+            <img src="{{ url_for('static', filename='images/pickle logo.png') }}" width="150" height="150" style="padding: 10px;">
+            <pre style="font-size: 20px;">
+                <b>Information</b>
+                &#9742 PHONE NUMBER   : <a href="tel:+916281240878" target="_blank">6281240878</a>
+                &#9993 EMAIL          : <a href="mailto:harshakummetha62@gmail.com" target="_blank">harshakummetha62@gmail.com</a>
+                &#128222 WHAT'S APP-NO : <a href="https://wa.me/916281240878?text=Hello" target="_blank">6281240878</a>
+                &#127760 INSTAGRAM     : <a href="https://instagram.com/na_me_is_harsha" target="_blank" >Instagram</a>
+                &#128187 FACEBOOK      : <a href="https://facebook.com/Harsha Vardhan" target="_blank">Facebook </a>
+            </pre>
+        </div>
+        <br><br>
+    </body>
+</html>

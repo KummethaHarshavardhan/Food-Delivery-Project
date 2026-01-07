@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UPI Payment</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+<h2>Scan & Pay</h2>
+<h3>Amount: ₹{{ amount }}</h3>
+
+<canvas id="qr"></canvas>
+
+<script>
+    let amt = "{{ amount }}";
+    
+    let upi = "harsha@upi";     //place upi link here 
+    
+    let upiLink = `upi://pay?pa=${upi}&pn=Home%20Foods&am=${amt}&cu=INR`;
+    
+    new QRious({
+        element: document.getElementById("qr"),
+        size: 260,
+        value: upiLink
+    });
+</script>
+
+</body>
+</html>

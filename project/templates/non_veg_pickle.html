@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NON VEG PICKLES</title>
+    <style>
+        body {
+            background: linear-gradient(to top, rgb(229, 239, 89), rgb(215, 238, 103));
+        }
+        #pos{
+            padding: 20px;
+            margin: 0;
+            background-color: aqua;
+
+        }
+        #head {
+            text-align: center;
+            text-decoration: underline green;
+            margin-top: 20px;
+        }
+        #searchBox {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+        .product-container {
+            display: flex;
+            gap: 40px;
+            margin-left: 200px;
+            margin-top: 100px;
+        }
+        .product {
+            background-color: white;
+            width: 250px;
+            height: 350px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 1s ease-out;
+        }
+        .product img {
+            width: 250px;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .add-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div id="pos">
+       <h2 id="head">NON_VEG PICKLES </h2>
+       <input type="text" id="searchBox" placeholder="search pickles..." onkeyup="searchProduct()">
+    </div>
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Chicken%20Pickle&price=720&img=https://thepickls.com/cdn/shop/files/andhra-chicken-boneless-pickle-online-the-pickls.jpg?v=1733380760&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/andhra-chicken-boneless-pickle-online-the-pickls.jpg?v=1733380760&width=535">
+            </a>
+            <p style="font-size:16px;font-weight:bold;margin:10px 0;">Chicken Pickle</p>
+            <p>Rs. 720.00 / 1kg</p>
+           <br>
+            <a href="{{ url_for('order') }}?name=Chicken%20Pickle&price=720&img=https://thepickls.com/cdn/shop/files/andhra-chicken-boneless-pickle-online-the-pickls.jpg?v=1733380760&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Prawns%20Pickle&price=1070&img=https://thepickls.com/cdn/shop/files/andhra-prawns-pickle-online.jpg?v=1716035933&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/andhra-prawns-pickle-online.jpg?v=1716035933&width=535">
+            </a>
+            <p style="font-size:16px;font-weight:bold;margin:10px 0;">Prawns Pickle</p>
+            <p>Rs. 1070.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Prawns%20Pickle&price=1070&img=https://thepickls.com/cdn/shop/files/andhra-prawns-pickle-online.jpg?v=1716035933&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Mutton%20Boneless%20Pickle&price=1020&img=https://thepickls.com/cdn/shop/files/andhra-mutton-pickle.jpg?v=1716036049&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/andhra-mutton-pickle.jpg?v=1716036049&width=535">
+            </a>
+            <p style="font-size:16px;font-weight:bold;margin:10px 0;">Mutton Boneless Pickle</p>
+            <p>Rs. 1020.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Mutton%20Boneless%20Pickle&price=1020&img=https://thepickls.com/cdn/shop/files/andhra-mutton-pickle.jpg?v=1716036049&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Fish%20Pickle&price=1100&img=https://thepickls.com/cdn/shop/files/gongura-mutton-pickle-online.jpg?v=1716036174&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/gongura-mutton-pickle-online.jpg?v=1716036174&width=535">
+            </a>
+            <p style="font-size:16px;font-weight:bold;margin:10px 0;">Fish Pickle</p>
+            <p>Rs. 1100.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Fish%20Pickle&price=1100&img=https://thepickls.com/cdn/shop/files/gongura-mutton-pickle-online.jpg?v=1716036174&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Korameenu%20Fish%20Pickle&price=1150&img=https://www.godavarivantillu.com/cdn/shop/products/KoramenuPickle_b5e6d72b-7d30-4278-88e8-b4c2423657d0_305x.jpg?v=1627598217">
+                <img src="https://www.godavarivantillu.com/cdn/shop/products/KoramenuPickle_b5e6d72b-7d30-4278-88e8-b4c2423657d0_305x.jpg?v=1627598217">
+            </a>
+            <p style="font-size:16px;font-weight:bold;margin:10px 0;">Korameenu Fish Pickle</p>
+            <p>Rs. 1150.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Korameenu%20Fish%20Pickle&price=1150&img=https://www.godavarivantillu.com/cdn/shop/products/KoramenuPickle_b5e6d72b-7d30-4278-88e8-b4c2423657d0_305x.jpg?v=1627598217"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Gongura%20Chicken%20Pickle&price=1070&img=https://www.godavarivantillu.com/cdn/shop/products/GonguraChickenPickle_305x.jpg?v=1627597935">
+                <img src="https://www.godavarivantillu.com/cdn/shop/products/GonguraChickenPickle_305x.jpg?v=1627597935">
+            </a>
+            <p style="font-size:16px;font-weight:bold;margin:10px 0;">Gongura Chicken Pickle</p>
+            <p>Rs. 1070.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Gongura%20Chicken%20Pickle&price=1070&img=https://www.godavarivantillu.com/cdn/shop/products/GonguraChickenPickle_305x.jpg?v=1627597935"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Natu%20Kodi%20Chicken%20with%20Bone%20Pickle&price=1020&img=https://www.godavarivantillu.com/cdn/shop/products/NewBitmapimage_305x.png?v=1654080355">
+                <img src="https://www.godavarivantillu.com/cdn/shop/products/NewBitmapimage_305x.png?v=1654080355">
+            </a>
+            <p style="font-size:16px;font-weight:bold;margin:10px 0;">Natu Kodi Pickle with Bone</p>
+            <p>Rs. 1020.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Natu%20Kodi%20Chicken%20with%20Bone%20Pickle&price=1020&img=https://www.godavarivantillu.com/cdn/shop/products/NewBitmapimage_305x.png?v=1654080355"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Mutton%20Keema%20Pickle&price=1100&img=https://www.godavarivantillu.com/cdn/shop/products/MuttonKeemaPickle_305x.jpg?v=1627599517">
+                <img src="https://www.godavarivantillu.com/cdn/shop/products/MuttonKeemaPickle_305x.jpg?v=1627599517">
+            </a>
+            <p style="font-size:16px;font-weight:bold;margin:10px 0;">Mutton Keema Pickle</p>
+            <p>Rs. 1100.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Mutton%20Keema%20Pickle&price=1100&img=https://www.godavarivantillu.com/cdn/shop/products/MuttonKeemaPickle_305x.jpg?v=1627599517"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <br><br><br>
+    <div style="text-align:center;">
+        <a href="{{ url_for('product') }}">GO TO PRODUCT PAGE</a>
+    </div>
+    <script>
+        function searchProduct() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let products = document.querySelectorAll(".product");
+
+            products.forEach(product => {
+                let productName = product.querySelector("p").textContent.toLowerCase();
+
+                if (productName.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

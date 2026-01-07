@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Items</title>
+  <style>
+    .product {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background-color: rgb(235,169,169);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+    .product img {
+         width: 100px; 
+         height:100px; 
+         object-fit: cover;
+    }
+    .product.gray {
+         background-color: rgb(81,84,81); 
+         color:white; 
+    }
+    #liv{
+        background-color: green;
+        margin-top: 5px;
+        padding: 5px;
+    }
+    #can { 
+        background-color: red;
+        margin-top:5px; 
+        padding:5px; 
+    }
+</style>
+</head>
+<body>
+
+{% for order in order_items %}
+<div class="product {% if order.bgcolor %}gray{% endif %}" 
+     data-order="{{ order.order_date_iso }}" 
+     data-delivery="{{ order.delivery_date_iso }}">
+    <img  src="{{order.img}}" alt="{{order.product}}">
+    <div class="details">
+        <p>{{ order.product }}</p>
+        <p>Price: ₹{{ order.price }}</p>
+    </div>
+    <div class="buttons">
+        <button id="can" onclick="cancelOrder(this)">Cancel</button>
+        <button id="liv" onclick="liveTrack(this)">Live Track</button>
+    </div>
+</div>
+{% endfor %}
+
+<script>
+function cancelOrder(btn){
+    let productDiv = btn.closest('.product');
+    productDiv.classList.add('gray');
+    let name = productDiv.querySelector('.details p:first-child').innerText;
+     localStorage.setItem("canceled_" + name, "true");
+     
+    let buttonsDiv = productDiv.querySelector('.buttons');
+    if(buttonsDiv){
+        buttonsDiv.remove();
+    }
+
+
+    let phone = "916281240878"; 
+    let url = `https://wa.me/${phone}?text=${encodeURIComponent("I want to cancel my order of "+name)}`;
+    window.open(url,"_blank");
+}
+
+document.querySelectorAll('.product').forEach(function(div){
+    let name = div.querySelector('.details p:first-child').innerText;
+
+    if(localStorage.getItem("canceled_" + name) === "true"){
+        div.classList.add('gray');
+        let buttonsDiv = div.querySelector('.buttons');
+        if(buttonsDiv){
+            buttonsDiv.remove();
+        }
+    }
+
+
+    let orderDate = new Date(div.dataset.order);
+    let deliveryDate = new Date(div.dataset.delivery);
+    let today = new Date();
+
+    if(today >= deliveryDate){
+        div.classList.add('gray');
+    } 
+
+});
+    function liveTrack(btn){
+    let productDiv = btn.closest('.product');
+    let name = productDiv.querySelector('.details p:first-child').innerText;
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            let lat = position.coords.latitude;
+            let lng = position.coords.longitude;
+
+            let trackingUrl = `http://localhost:5007/track?product=${encodeURIComponent(name)}&lat=${lat}&lng=${lng}`;
+
+            window.open(trackingUrl, "_blank");
+        }, function(error) {
+            alert("Unable to fetch your location. Please allow location access.");
+        });
+    } else {
+        alert("Geolocation is not supported by your browser.");
+    }
+}
+
+    
+</script>
+</body>
+</html>

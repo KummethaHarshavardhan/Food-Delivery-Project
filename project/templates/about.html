@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>HARSHA Pickles</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <style>
+    
+           section{
+            border: 5px double;
+            border-color: red;
+            width: 1000px;
+            height: 800px;
+            padding: 10px;
+            font-size: 22px;
+            background: linear-gradient(to top,lightgreen,white);
+           }
+           #dis{
+             background-color: rgb(239, 226, 141);
+           }
+           #product{
+            z-index: 5;
+           }
+           #pickle{
+            z-index: 2;
+           }
+           pre a {
+                text-decoration: none;
+                color: black;
+                font-size: 20px;
+            }
+            
+            pre a:hover {
+                text-decoration: underline;
+                text-decoration-color: blue;
+            }
+            #navbar{
+                background-color: rgb(181, 250, 108);
+            }
+            #navbar a{
+                 text-decoration: none;
+                 color: rgb(16, 16, 16);
+            }
+
+        </style>
+        </head>
+    <body>
+        <div id="div">&#128222 Contact-No : 040-23597777,email: response@harshafoods.com
+        </div>
+        <h1 style="margin: 0;">WELCOME TO HOME FOODS</h1>
+        <h2 style="margin: 0;">This is ABOUT page</h2>
+        <nav id="navbar"><br><br>
+            <a href="{{ url_for('home') }}" style="margin-left: 400px;">Home page</a>
+            <a href="{{ url_for('about') }}" style="margin-left: 150px;">About us</a>
+            <a href="{{ url_for('product') }}" style="margin-left: 150px;" id="product">Product</a>
+            <a href="{{ url_for('product') }}" style="margin-left: 150px;">Contact</a><br><br>
+        </nav>
+        <img src="https://www.impactbnd.com/hubfs/blog-image-uploads/best-about-us-pages.jpg" width="1500px" height="500px">
+        <section>
+           <h3>About Our Pickles</h3>
+           <p>
+            At HOME FOODS, we specialize in crafting traditional pickles using fresh, locally sourced ingredients 
+            and authentic recipes passed down through generations. Every jar is a blend of flavor, tradition, and care — 
+            without artificial preservatives, so you get nothing but pure taste.
+           </p>
+           <h3>Our Branches</h3>
+           <p>
+            We are proud to serve our customers through multiple branches across in India. 
+            Each outlet is staffed with knowledgeable team members who ensure that our pickles reach you with the same 
+            quality and freshness we promise at our main production unit. Whether you're in the city or in a rural area, 
+            you're never too far from the taste of home.
+            </p>
+            <img src="https://thepickls.com/cdn/shop/files/pickls_banner.jpg?v=1714787963&width=1066" style=" float:right;margin-top: 600;width: 250px; height: 250px;">
+            <h3>Transport & Distribution</h3>
+            <p>
+            Our pickles are transported using a reliable cold-chain logistics system that maintains product quality throughout the journey. 
+            We ensure timely deliveries to all our branches and direct customers through carefully coordinated transportation schedules. 
+            Hygiene, temperature control, and packaging safety are our top priorities in transit.
+            </p>
+            <h3>Packing & Preservation</h3>
+            <p>
+            We offer our pickles in high-quality, food-grade glass jars and vacuum-sealed pouches depending on your needs. 
+            All packaging is tamper-proof, spill-resistant, and designed to preserve freshness and flavor during long-distance transport. 
+            packaging options are also available for wholesale and export orders.
+            </p>
+            </section> <br><br>
+            <div id="dis" style="display: flex;">
+            <img src="{{ url_for('static', filename='images/pickle logo.png') }}" width="150" height="150" style="padding: 10px;">
+            <pre style="font-size: 20px;">
+                <b>Information</b>
+                &#9742 PHONE NUMBER   : <a href="tel:+916281240878" target="_blank">6281240878</a>
+                &#9993 EMAIL          : <a href="mailto:harshakummetha62@gmail.com" target="_blank">harshakummetha62@gmail.com</a>
+                &#128222 WHAT'S APP-NO : <a href="https://wa.me/916281240878?text=Hello" target="_blank">6281240878</a>
+                &#127760 INSTAGRAM     : <a href="https://instagram.com/na_me_is_harsha" target="_blank" >Instagram</a>
+                &#128187 FACEBOOK      : <a href="https://facebook.com/Harsha Vardhan" target="_blank">Facebook </a>
+            </pre>s
+            </div>  
+    </body>
+</html>

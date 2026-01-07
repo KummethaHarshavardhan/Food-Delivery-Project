@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweets & Dry Fruit Sweets</title>
+    <style>
+        body {
+            background: linear-gradient(to top, rgb(229, 239, 89), rgb(215, 238, 103));
+        }
+        #pos{
+            padding: 20px;
+            margin: 0;
+            background-color: aqua;
+
+        }
+        #head {
+            text-align: center;
+            text-decoration: underline green;
+            margin-top: 20px;
+        }
+        #searchBox {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+        .product-container {
+            display: flex;
+            gap: 40px;
+            margin-left: 200px;
+            margin-top: 100px;
+        }
+        .product {
+            background-color: white;
+            width: 250px;
+            height: 350px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 1s ease-out;
+        }
+        .product img {
+            width: 250px;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .add-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div id="pos">
+       <h2 id="head">SWEETS & DryFruitsLaddu</h2>
+       <input type="text" id="searchBox" placeholder="search pickles..." onkeyup="searchProduct()">
+    </div>
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Laddu&price=230&img=https://b.zmtcdn.com/data/dish_photos/5d5/30b779eeaef3b3b3a4f90b00fdb215d5.jpeg"><img src="https://b.zmtcdn.com/data/dish_photos/5d5/30b779eeaef3b3b3a4f90b00fdb215d5.jpeg"></a>
+            <p><strong>Laddu</strong></p>
+            <p>Rs. 230.00 / 1 kg</p>
+            <a href="{{ url_for('order') }}?name=Laddu&price=230&img=https://b.zmtcdn.com/data/dish_photos/5d5/30b779eeaef3b3b3a4f90b00fdb215d5.jpeg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Dry Fruit Laddu&price=570&img=https://www.anandsweets.in/cdn/shop/files/DryFruitLaddu.png?v=1713438907&width=535"><img src="https://www.anandsweets.in/cdn/shop/files/DryFruitLaddu.png?v=1713438907&width=535"></a>
+            <p><strong>Dry Fruit Laddu</strong></p>
+            <p>Rs. 570.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Dry Fruit Laddu&price=570&img=https://www.anandsweets.in/cdn/shop/files/DryFruitLaddu.png?v=1713438907&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Ragi Laddu&price=200&img=https://www.anandsweets.in/cdn/shop/files/RagiLaddu.png?v=1713439024&width=535"><img src="https://www.anandsweets.in/cdn/shop/files/RagiLaddu.png?v=1713439024&width=535"></a>
+            <p><strong>Ragi Laddu</strong></p>
+            <p>Rs. 200.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Ragi Laddu&price=200&img=https://www.anandsweets.in/cdn/shop/files/RagiLaddu.png?v=1713439024&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Motichoor Laddu&price=340&img=https://www.anandsweets.in/cdn/shop/files/Motichoor_Laddu__BOP.png?v=1741338627&width=535"><img src="https://www.anandsweets.in/cdn/shop/files/Motichoor_Laddu__BOP.png?v=1741338627&width=535"></a>
+            <p><strong>Motichoor Laddu</strong></p>
+            <p>Rs. 340.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Motichoor Laddu&price=340&img=https://www.anandsweets.in/cdn/shop/files/Motichoor_Laddu__BOP.png?v=1741338627&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Mysore Pak&price=300&img=https://www.anandsweets.in/cdn/shop/products/MysorePak.png?v=1742813469&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/MysorePak.png?v=1742813469&width=535"></a>
+            <p><strong>Mysore Pak</strong></p>
+            <p>Rs. 300.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Mysore Pak&price=300&img=https://www.anandsweets.in/cdn/shop/products/MysorePak.png?v=1742813469&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Kaju Katli&price=440&img=https://www.anandsweets.in/cdn/shop/products/KajuKatli_1.png?v=1752837363&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/KajuKatli_1.png?v=1752837363&width=535"></a>
+            <p><strong>Kaju Katli</strong></p>
+            <p>Rs. 440.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Kaju Katli&price=440&img=https://www.anandsweets.in/cdn/shop/products/KajuKatli_1.png?v=1752837363&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Doodh Peda&price=440&img=https://www.anandsweets.in/cdn/shop/products/Doodhpeda.png?v=1740398096&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/Doodhpeda.png?v=1740398096&width=535"></a>
+            <p><strong>Doodh Peda</strong></p>
+            <p>Rs. 440.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Doodh Peda&price=440&img=https://www.anandsweets.in/cdn/shop/products/Doodhpeda.png?v=1740398096&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Badam Halwa&price=450&img=https://www.anandsweets.in/cdn/shop/products/badamHalwa.png?v=1716457083&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/badamHalwa.png?v=1716457083&width=535"></a>
+            <p><strong>Badam Halwa</strong></p>
+            <p>Rs. 450.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Badam Halwa&price=450&img=https://www.anandsweets.in/cdn/shop/products/badamHalwa.png?v=1716457083&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Kardanth Sakkare&price=300&img=https://www.anandsweets.in/cdn/shop/products/badamHalwa.png?v=1716457083&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/KardanthSakkare.png?v=1713442442&width=535"></a>
+            <p><strong>Kardanth Sakkare</strong></p>
+            <p>Rs. 300.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Kardanth Sakkare&price=300&img=https://www.anandsweets.in/cdn/shop/products/badamHalwa.png?v=1716457083&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Dal Burfi&price=440&img=https://www.anandsweets.in/cdn/shop/products/RoastedChannaDal.png?v=1713442612&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/RoastedChannaDal.png?v=1713442612&width=535"></a>
+            <p><strong>Dal Burfi</strong></p>
+            <p>Rs. 440.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Dal Burfi&price=440&img=https://www.anandsweets.in/cdn/shop/products/RoastedChannaDal.png?v=1713442612&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Dry Fruit Burfi&price=440&img=https://www.anandsweets.in/cdn/shop/files/Gift_Box_4.png?v=1752813449&width=535"><img src="https://www.anandsweets.in/cdn/shop/files/Gift_Box_4.png?v=1752813449&width=535"></a>
+            <p><strong>Dry Fruit Burfi</strong></p>
+            <p>Rs. 440.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Dry Fruit Burfi&price=440&img=https://www.anandsweets.in/cdn/shop/files/Gift_Box_4.png?v=1752813449&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Malt Burfi&price=450&img=https://www.anandsweets.in/cdn/shop/products/Maltburfilong.png?v=1740398943&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/Maltburfilong.png?v=1740398943&width=535"></a>
+            <p><strong>Malt Burfi</strong></p>
+            <p>Rs. 450.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Malt Burfi&price=450&img=https://www.anandsweets.in/cdn/shop/products/Maltburfilong.png?v=1740398943&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Kaju Roll&price=300&img=https://www.anandsweets.in/cdn/shop/products/KajuRoll.png?v=1713442430&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/KajuRoll.png?v=1713442430&width=535"></a>
+            <p><strong>Kaju Roll</strong></p>
+            <p>Rs. 300.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Kaju Roll&price=300&img=https://www.anandsweets.in/cdn/shop/products/KajuRoll.png?v=1713442430&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Rasagulla&price=440&img=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOz6ITtgmoD5iKOCqBcmybzG4A3IQKN_sD0g&s"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOz6ITtgmoD5iKOCqBcmybzG4A3IQKN_sD0g&s"></a>
+            <p><strong>Rasagulla</strong></p>
+            <p>Rs. 440.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Rasagulla&price=440&img=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOz6ITtgmoD5iKOCqBcmybzG4A3IQKN_sD0g&s"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Gulab Jamun&price=440&img=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQohN5TFrJhs3QUusZDNN_f_8lCJel9OVirFQ&s"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQohN5TFrJhs3QUusZDNN_f_8lCJel9OVirFQ&s"></a>
+            <p><strong>Gulab Jamun</strong></p>
+            <p>Rs. 440.00 / 1kg</p>
+            <a href="{{ url_for('order') }}?name=Gulab Jamun&price=440&img=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQohN5TFrJhs3QUusZDNN_f_8lCJel9OVirFQ&s"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <br><br>
+    <div style="text-align:center;">
+        <a href="{{ url_for('product') }}">GO TO PRODUCT PAGE</a>
+    </div>
+    <script>
+        function searchProduct() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let products = document.querySelectorAll(".product");
+
+            products.forEach(product => {
+                let productName = product.querySelector("p").textContent.toLowerCase();
+
+                if (productName.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

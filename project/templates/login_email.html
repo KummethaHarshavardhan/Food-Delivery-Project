@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email OTP Login</title>
+    <style>
+        body{
+            background-color: rgb(219, 246, 246);
+        }
+        form{
+           text-align: center;
+        }
+        #name{
+          text-align: center;
+          text-decoration:  underline black;
+          color: red;
+          font-size: 45px;
+          margin-top: 200px;
+
+        }
+    </style>
+</head>
+<body>
+    <h2 id="name">HOME FOODS</h2>
+    <h2 style="text-align:center;color:black;margin-top:50px">Login with Email OTP</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('send_email_otp') }}" method="POST">
+        <label style="font-size: 20px;color:black">Name:</label>
+        <input type="text" name="username" required style="height:30px;"><br><br><br>
+
+        <label style="font-size: 20px;color:black">Email:</label>
+        <input type="email" name="email" required style="height:30px;"><br><br>
+
+        <button type="submit">Send OTP</button>
+    </form>
+</body>
+</html>

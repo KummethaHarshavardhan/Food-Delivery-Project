@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HARSHA Pickles - Order</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(to left, rgb(176, 220, 206), rgb(249, 199, 138)); 
+        }
+        #ord {
+            border: 5px double red;
+            border-radius: 50px; width: 1000px; 
+            padding: 20px; 
+            font-weight: bolder; 
+        }
+        input, textarea { 
+            padding: 5px; 
+            margin: 5px; 
+        }
+        #navbar { 
+            background-color: #70f150; 
+            padding: 10px; 
+            text-align: center; 
+        }
+        #navbar a { 
+            margin: 0 20px; 
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+        p { 
+            color: red; 
+            text-align: center; 
+            text-decoration: underline  black; 
+            font-size: 25px; 
+            font-style: italic; 
+            font-weight: bolder; 
+        }
+        #help { 
+            margin-left: 260px; 
+            width: 400px; 
+            background-color: aqua; 
+            padding: 15px 30px; 
+            text-align: center; 
+            box-shadow: 0 6px 20px rgba(0,0,0,1); 
+        }
+        #help:hover { 
+            border: 1px solid; 
+        }
+        .flash { 
+            text-align: center; 
+            padding: 10px; 
+            margin: 10px auto; 
+            width: 50%; 
+            border-radius: 5px; 
+        }
+        .success { 
+            background-color: #c6f6c8; 
+            color: green; 
+        }
+        .danger { 
+            background-color: #f8d7da; 
+            color: red; 
+        }
+        #d{
+            background-color: rgb(245, 36, 36);
+        }
+    </style>
+</head>
+<body>
+    <div id="d">&#128222 Contact-No : 040-23597777, email: response@harshafoods.com</div>
+    <h1 style="text-align:center;">WELCOME TO HOME FOODS</h1>
+
+    <nav id="navbar">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('product') }}">Product</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+
+    <p>ORDER DETAILS</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form id="ord" method="POST" action="{{ url_for('order') }}">
+        <label>NAME:</label>
+        <input type="text" name="name" id="name" required><br>
+
+        <label>Mobile No (WhatsApp):</label>
+        <input type="tel" name="userNumber" id="userNumber" placeholder="e.g. 6281234567" required><br>
+
+        <label>Pin Code:</label>
+        <input type="number" name="pincode" id="pincode" required><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" id="email" value="{{ session['user_email'] if session.get('logged_in') }}"><br>
+
+        <label>Product Name:</label>
+        <input type="text" name="product" id="product" placeholder="product name" required>
+
+        <label>Price:</label>
+        <input type="text" name="price" id="price" placeholder="price" required>
+
+        <label>Enter Quantity:</label>
+        <input type="number" name="kgs" id="kgs" min="1" value="1" step="0.01" min="0"><br>
+
+        <label>Address:</label><br>
+        <textarea name="address" id="address" cols="50" rows="5" required></textarea><br>
+        
+        <input type="hidden" name="img" id="img" value="{{ url_for('static', filename='images/pickle.png') }}">
+    
+        <input type="radio" name="payment" value="cod"> : CASH ON DELIVERY <br>
+        <input type="radio" id="onlinePay" name="payment" value="online"> : ONLINE PAYMENT <br><br>
+
+        <button type="button" onclick="resetsome()">Reset</button>
+        <input type="submit" value="Submit Order" style="color: green;">
+        <h3 id="help">
+            <a href="https://wa.me/916281240878?text=Hello%20HOME%20Foods%2C%20I%20need%20help%20with%20my%20order" target="_blank">HELP LINE</a>
+        </h3>
+    </form>
+
+    <div id="dis" style="display: flex; align-items: center; gap:20px; margin-top:30px; background-color: rgb(241, 232, 128); padding: 10px;">
+        <img src="{{ url_for('static', filename='images/pickle logo.png') }}" width="150" height="150">
+        <pre style="font-size: 20px;">
+<b>Information</b>
+&#9742 PHONE NUMBER  : 040-23597777
+&#9993 EMAIL         : response@harshafoods.com
+&#128222 WHAT'S APP-NO : 6281240878
+&#127760 INSTAGRAM     : Harsha_pickles
+&#128187 FACEBOOK      : HARSHA_PICKLES
+        </pre>
+    </div>
+
+    <script>
+        const params = Object.fromEntries(new URLSearchParams(window.location.search));
+        if (params.name) document.getElementById('product').value = params.name;
+        if (params.price) document.getElementById('price').value = params.price;
+        if (params.img) document.getElementById('img').value = params.img;
+
+        function resetsome(){
+            ['name','userNumber','pincode','email','address'].forEach(id => document.getElementById(id).value='');
+        }
+
+    </script>
+    <script>
+    document.getElementById("onlinePay").addEventListener("change", function () {
+        let price = document.getElementById("price").value;
+        let kgs = document.getElementById("kgs").value;
+    
+        if (!price || !kgs) {
+            alert("Please enter product price and kgs first!");
+            return;
+        }
+    
+        let amount = parseFloat(price) * parseFloat(kgs);
+    
+        window.open(`/qrpay?amount=${amount}`, "_blank");
+    });
+    </script>
+</body>
+</html>
+

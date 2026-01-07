@@ -1,0 +1,138 @@
+2025-11-17 10:05:46.528854 - Message to +919014763261:
+
+Hello sabjan sir/madam! Your order is confirmed.
+Product: ribbon chakli
+Price: 230
+Kgs: 1
+Order Date: 2025-11-17
+Delivery Date: 2025-11-20
+Thank you for choosing Harsha Pickles!
+
+
+2025-11-17 10:05:46.528854 - Message to 916281240878 (copy):
+
+Hello sabjan sir/madam! Your order is confirmed.
+Product: ribbon chakli
+Price: 230
+Kgs: 1
+Order Date: 2025-11-17
+Delivery Date: 2025-11-20
+Thank you for choosing Harsha Pickles!
+
+
+2025-11-18 14:34:58.705225 - Message to +917569600355:
+
+Hello guna sir/madam! Your order is confirmed.
+Product: mango
+Price: 137
+Kgs: 1
+Order Date: 2025-11-18
+Delivery Date: 2025-11-21
+Thank you for choosing Harsha Pickles!
+
+
+2025-11-18 14:34:58.705225 - Message to 916281240878 (copy):
+
+Hello guna sir/madam! Your order is confirmed.
+Product: mango
+Price: 137
+Kgs: 1
+Order Date: 2025-11-18
+Delivery Date: 2025-11-21
+Thank you for choosing Harsha Pickles!
+
+
+2025-11-19 10:23:22.713284 - Message to +919182982728:
+
+Hello VIJAY sir/madam! Your order is confirmed.
+Product: Prawns Pickle
+Price: 1,070
+Kgs: 1
+Order Date: 2025-11-19
+Delivery Date: 2025-11-22
+Thank you for choosing Harsha Pickles!
+
+
+2025-11-19 10:23:22.714423 - Message to 916281240878 (copy):
+
+Hello VIJAY sir/madam! Your order is confirmed.
+Product: Prawns Pickle
+Price: 1,070
+Kgs: 1
+Order Date: 2025-11-19
+Delivery Date: 2025-11-22
+Thank you for choosing Harsha Pickles!
+
+
+2025-11-22 14:04:08.578642 - Message to +916303131384:
+
+Hello Harika sir/madam! Your order is confirmed.
+Product: Murukulu
+Price: 180
+Kgs: 2
+Total_amount: 360
+Order Date: 2025-11-22
+Delivery Date: 2025-11-24
+Thank you for choosing HOME FOODS!
+
+
+2025-11-22 14:04:08.579587 - Message to 916281240878 (copy):
+
+Hello Harika sir/madam! Your order is confirmed.
+Product: Murukulu
+Price: 180
+Kgs: 2
+Total_amount: 360
+Order Date: 2025-11-22
+Delivery Date: 2025-11-24
+Thank you for choosing HOME FOODS!
+
+
+2025-11-22 14:19:49.578640 - Message to +916303131384:
+
+Hello Harika sir/madam! Your order is confirmed.
+Product: Murukulu
+Price: 180
+Kgs: 2
+Total_amount: 360
+Order Date: 2025-11-22
+Delivery Date: 2025-11-24
+Thank you for choosing HOME FOODS!
+
+
+2025-11-22 14:19:49.578640 - Message to 916281240878 (copy):
+
+Hello Harika sir/madam! Your order is confirmed.
+Product: Murukulu
+Price: 180
+Kgs: 2
+Total_amount: 360
+Order Date: 2025-11-22
+Delivery Date: 2025-11-24
+Thank you for choosing HOME FOODS!
+
+
+2025-11-22 14:23:44.893118 - Message to +916303131384:
+
+Hello harika sir/madam! Your order is confirmed.
+Product: Murukulu
+Price: 180
+Kgs: 2
+Total_amount: 360
+Order Date: 2025-11-22
+Delivery Date: 2025-11-24
+Thank you for choosing HOME FOODS!
+
+
+2025-11-22 14:23:44.893118 - Message to 916281240878 (copy):
+
+Hello harika sir/madam! Your order is confirmed.
+Product: Murukulu
+Price: 180
+Kgs: 2
+Total_amount: 360
+Order Date: 2025-11-22
+Delivery Date: 2025-11-24
+Thank you for choosing HOME FOODS!
+
+

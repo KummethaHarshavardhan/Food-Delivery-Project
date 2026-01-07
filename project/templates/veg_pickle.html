@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veg Pickles - Harsha Pickles</title>
+    <style>
+        body {
+            background: linear-gradient(to top, rgb(229, 239, 89), rgb(129, 197, 223));
+            font-family: Arial, sans-serif;
+        }
+        #pos{
+            padding: 20px;
+            margin: 0;
+            background-color: aqua;
+
+        }
+        #head {
+            text-align: center;
+            text-decoration: underline green;
+            margin-top: 20px;
+        }
+        #searchBox {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+        .product-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .product {
+            background-color: white;
+            width: 250px;
+            height: 370px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.3s ease-out;
+        }
+        .product img {
+            width: 250px;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+        .add-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .add-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div id="pos">
+       <h2 id="head">VEG PICKLES</h2>
+      <input  &#128269;  type="text" id="searchBox" placeholder="search pickles..." onkeyup="searchProduct()">
+    </div>
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Mango%20Pickle&price=320&img=https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=360">
+                <img src="https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=360" alt="Mango Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Mango Pickle</p>
+            <p>Rs. 320.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Mango%20Pickle&price=320&img=https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=360"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Lemon%20Pickle&price=270&img=https://thepickls.com/cdn/shop/files/andhra-nimmakaya-lemon-pickle.jpg?v=1716037072&width=360">
+                <img src="https://thepickls.com/cdn/shop/files/andhra-nimmakaya-lemon-pickle.jpg?v=1716037072&width=360" alt="Lemon Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Lemon Pickle</p>
+            <p>Rs. 270.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Lemon%20Pickle&price=270&img=https://thepickls.com/cdn/shop/files/andhra-nimmakaya-lemon-pickle.jpg?v=1716037072&width=360"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Tomato%20Pickle&price=320&img=https://thepickls.com/cdn/shop/files/Andhra-tomato-pickle.jpg?v=1733371907&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/Andhra-tomato-pickle.jpg?v=1733371907&width=535" alt="Tomato Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Tomato Pickle</p>
+            <p>Rs. 320.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Tomato%20Pickle&price=320&img=https://thepickls.com/cdn/shop/files/Andhra-tomato-pickle.jpg?v=1733371907&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Ginger%20Pickle&price=300&img=https://thepickls.com/cdn/shop/files/andhra-ginger-allam-pickle.jpg?v=1716033324&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/andhra-ginger-allam-pickle.jpg?v=1716033324&width=535" alt="Ginger Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Ginger Pickle</p>
+            <p>Rs. 300.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Ginger%20Pickle&price=300&img=https://thepickls.com/cdn/shop/files/andhra-ginger-allam-pickle.jpg?v=1716033324&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+       
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Bitter%20Gourd%20Pickle&price=320&img=https://thepickls.com/cdn/shop/files/bitter-gourd-kakarakaya-pickle-online.jpg?v=1716037177&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/bitter-gourd-kakarakaya-pickle-online.jpg?v=1716037177&width=535" alt="Bitter Gourd Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Bitter Gourd Pickle</p>
+            <p>Rs. 320.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Bitter%20Gourd%20Pickle&price=320&img=https://thepickls.com/cdn/shop/files/bitter-gourd-kakarakaya-pickle-online.jpg?v=1716037177&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+       
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Amla%20Pickle&price=350&img=https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=535" alt="Amla Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Amla Pickle</p>
+            <p>Rs. 350.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Amla%20Pickle&price=350img=https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Citron%20Pickle&price=220&img=https://thepickls.com/cdn/shop/files/andhra-dabbakaya-citron-pickle-online.jpg?v=1716036646&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/andhra-dabbakaya-citron-pickle-online.jpg?v=1716036646&width=535" alt="Citron Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Citron Pickle</p>
+            <p>Rs. 220.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Citron%20Pickle&price=220&img=https://thepickls.com/cdn/shop/files/andhra-dabbakaya-citron-pickle-online.jpg?v=1716036646&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Gongura%20Pickle&price=370&img=https://thepickls.com/cdn/shop/files/gongura-pickle-online.jpg?v=1716034222&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/gongura-pickle-online.jpg?v=1716034222&width=535" alt="Gongura Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Gongura Pickle</p>
+            <p>Rs. 370.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Gongura%20Pickle&price=370&img=https://thepickls.com/cdn/shop/files/gongura-pickle-online.jpg?v=1716034222&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Red%20Chilli%20Pickle&price=260&img=https://thepickls.com/cdn/shop/files/andhra-red-chilli-pickle.jpg?v=1716036824&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/andhra-red-chilli-pickle.jpg?v=1716036824&width=535" alt="Red Chilli Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Red Chilli Pickle</p>
+            <p>Rs. 260.00 / 1kg</p>
+           <br>
+            <a href="{{ url_for('order') }}?name=Red%20Chilli%20Pickle&price=260&img=https://thepickls.com/cdn/shop/files/andhra-red-chilli-pickle.jpg?v=1716036824&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+      
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Onion%20Pickle&price=150&img=https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=535">
+                <img src="https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=535" alt="Onion Pickle">
+            </a>
+            <p style="font-size: 16px; font-weight: bold; margin: 10px 0;">Onion Pickle</p>
+            <p>Rs. 150.00 / 1kg</p>
+            <br>
+            <a href="{{ url_for('order') }}?name=Onion%20Pickle&price=150&img=https://thepickls.com/cdn/shop/files/andhramangopickle.jpg?v=1716032506&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div><br><br>
+    <div style="text-align: center;">
+        <a href="{{ url_for('product') }}">GO TO PRODUCT PAGE</a>
+    </div>  
+    <script>
+        function searchProduct() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let products = document.querySelectorAll(".product");
+
+            products.forEach(product => {
+                let productName = product.querySelector("p").textContent.toLowerCase();
+
+                if (productName.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

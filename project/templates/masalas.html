@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masalas</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #f3e5ab, #f5c16c);
+            font-family: Arial, sans-serif;
+        }
+        #pos{
+            padding: 20px;
+            margin: 0;
+            background-color: aqua;
+
+        }
+        #head {
+            text-align: center;
+            text-decoration: underline green;
+            margin-top: 20px;
+        }
+        #searchBox {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+        .product-container {
+            display: flex;
+            gap: 40px;
+            margin-left: 200px;
+            margin-top: 100px;
+        }
+        .product {
+            background-color: white;
+            width: 250px;
+            height: 350px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 1s ease-out;
+        }
+        .product img {
+            width: 250px;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .add-btn {
+            background-color: #d84315;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div id="pos">
+       <h2 id="head">MASALAS</h2>
+       <input type="text" id="searchBox" placeholder="search pickles..." onkeyup="searchProduct()">
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Sambar Powder&price=200&img=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmujTXO77LLUgUvg6QcJerSqlbQiYQNhqFug&s">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmujTXO77LLUgUvg6QcJerSqlbQiYQNhqFug&s"></a>
+            <p><strong>Sambar Powder</strong></p>
+            <p>Rs. 200.00 - 500Grams</p>
+            <a href="{{ url_for('order') }}?name=Sambar Powder&price=200&img=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmujTXO77LLUgUvg6QcJerSqlbQiYQNhqFug&s"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Rasam Powder&price=180&img=https://www.southindianfoods.in/images/rasam-powder.jpg">
+                <img src="https://www.southindianfoods.in/images/rasam-powder.jpg"></a>
+            <p><strong>Rasam Powder</strong></p>
+            <p>Rs. 180.00 - 500Grams</p>
+            <a href="{{ url_for('order') }}?name=Rasam Powder&price=180&img=https://www.southindianfoods.in/images/rasam-powder.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Rasam Powder&price=220&img=https://eu.dookan.com/cdn/shop/products/1YYqY8zE2-JpVFu3005aGyfusWPCvTNTL_05080cd6-5265-4352-a9f9-c9caf7b3d120.jpg?v=1670757720">
+                <img src="https://eu.dookan.com/cdn/shop/products/1YYqY8zE2-JpVFu3005aGyfusWPCvTNTL_05080cd6-5265-4352-a9f9-c9caf7b3d120.jpg?v=1670757720"></a>          
+            <p><strong>Rasam Powder</strong></p>
+            <p>Rs. 220.00  - 500Grams</p>
+            <a href="{{ url_for('order') }}?name=Rasam Powder&price=220&img=https://eu.dookan.com/cdn/shop/products/1YYqY8zE2-JpVFu3005aGyfusWPCvTNTL_05080cd6-5265-4352-a9f9-c9caf7b3d120.jpg?v=1670757720"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Garam Masala&price=250&img=https://m.media-amazon.com/images/I/61Qqx8OOf-L.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_PIRIOFOURANDHALF-medium,BottomLeft,30,-20_ZJPHNwYW4gZm9yZWdyb3VuZD0iIzU2NTk1OSIgZm9udD0iQW1hem9uRW1iZXIgNTAiID4yODk8L3NwYW4+,500,900,420,420,0,0_QL100_.jpg">
+                <img src="https://m.media-amazon.com/images/I/61Qqx8OOf-L.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_PIRIOFOURANDHALF-medium,BottomLeft,30,-20_ZJPHNwYW4gZm9yZWdyb3VuZD0iIzU2NTk1OSIgZm9udD0iQW1hem9uRW1iZXIgNTAiID4yODk8L3NwYW4+,500,900,420,420,0,0_QL100_.jpg"></a>
+            <p><strong>Garam Masala</strong></p>
+            <p>Rs. 250.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Garam Masala&price=250&img=https://m.media-amazon.com/images/I/61Qqx8OOf-L.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_PIRIOFOURANDHALF-medium,BottomLeft,30,-20_ZJPHNwYW4gZm9yZWdyb3VuZD0iIzU2NTk1OSIgZm9udD0iQW1hem9uRW1iZXIgNTAiID4yODk8L3NwYW4+,500,900,420,420,0,0_QL100_.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Chicken Masala&price=280&img=https://www.southindianfoods.in/images/chicken-masala-powder.jpg">
+                <img src="https://www.southindianfoods.in/images/chicken-masala-powder.jpg"></a>
+            <p><strong>Chicken Masala</strong></p>
+            <p>Rs. 280.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Chicken Masala&price=280&img=https://www.southindianfoods.in/images/chicken-masala-powder.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Mutton Masala&price=300&img=https://www.southindianfoods.in/images/mutton-masala.jpg">
+                <img src="https://www.southindianfoods.in/images/mutton-masala.jpg"></a>
+            <p><strong>Mutton Masala</strong></p>
+            <p>Rs. 300.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Mutton Masala&price=300&img=https://www.southindianfoods.in/images/mutton-masala.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Fish Masala&price=260&img=https://www.southindianfoods.in/images/fish-masala.jpg"><img src="https://www.southindianfoods.in/images/fish-masala.jpg"></a>
+            <p><strong>Fish Masala</strong></p>
+            <p>Rs. 260.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Fish Masala&price=260&img=https://www.southindianfoods.in/images/fish-masala.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Idli Chilli Powder&price=150&img=https://www.southindianfoods.in/images/idli-milagai-podi.jpg"><img src="https://www.southindianfoods.in/images/idli-milagai-podi.jpg"></a>
+            <p><strong>Idli Chilli Powder</strong></p>
+            <p>Rs. 150.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Idli Chilli Powder&price=150&img=https://www.southindianfoods.in/images/idli-milagai-podi.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Pepper Powder&price=170&img=https://www.southindianfoods.in/images/pepper-powder.jpg"><img src="https://www.southindianfoods.in/images/pepper-powder.jpg"></a>
+            <p><strong>Pepper Powder</strong></p>
+            <p>Rs. 170.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Pepper Powder&price=170&img=https://www.southindianfoods.in/images/pepper-powder.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Turmeric Powder&price=160&img=https://www.southindianfoods.in/images/turmeric-powder.jpg"><img src="https://www.southindianfoods.in/images/turmeric-powder.jpg"></a>
+            <p><strong>Turmeric Powder</strong></p>
+            <p>Rs. 160.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Turmeric Powder&price=160&img=https://www.southindianfoods.in/images/turmeric-powder.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Chilli Powder&price=180&img=https://www.southindianfoods.in/images/red-chilli-powder.jpg"><img src="https://www.southindianfoods.in/images/red-chilli-powder.jpg"></a>
+            <p><strong>Chilli Powder</strong></p>
+            <p>Rs. 180.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Chilli Powder&price=180&img=https://www.southindianfoods.in/images/red-chilli-powder.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Coriander Powder&price=150&img=https://www.southindianfoods.in/images/coriander-powder.jpg"><img src="https://www.southindianfoods.in/images/coriander-powder.jpg"></a>
+            <p><strong>Coriander Powder</strong></p>
+            <p>Rs. 150.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Coriander Powder&price=150&img=https://www.southindianfoods.in/images/coriander-powder.jpg"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <br><br>
+    <div style="text-align:center;">
+        <a href="{{ url_for('product') }}">GO TO PRODUCT PAGE</a>
+    </div>
+    <script>
+        function searchProduct() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let products = document.querySelectorAll(".product");
+
+            products.forEach(product => {
+                let productName = product.querySelector("p").textContent.toLowerCase();
+
+                if (productName.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP</title>
+    <style>
+        body{
+            background-color:  rgb(219, 246, 246);
+        }
+        #form{
+          text-align: center;
+        }
+        #ver{
+          text-align: center;
+          font-size:25px; 
+          margin-top:220px;
+          text-decoration: underline black;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="ver">Verify Email OTP</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('verify_email_otp') }}" method="POST" id="form">
+        <input type="hidden" name="email" value="{{ email }}">
+        <input type="hidden" name="username" value="{{ username }}"><br><br>
+        <label style="font-size:20px">Enter OTP:</label>
+        <input type="text" name="otp" style="height: 30px;"><br><br><br>
+        <button type="submit" style="height: 30px;">Verify OTP</button>
+    </form>
+</body>
+</html>
+
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>HARSHA Pickles</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <style>
+            
+           pre{
+            font-size: 20px;
+           }
+           #dis{
+             background-color: rgb(249, 232, 123);
+           }
+
+           pre a {
+                text-decoration: none;
+                color: black;
+                font-size: 20px;
+            }
+            
+            pre a:hover {
+                text-decoration: underline;
+                text-decoration-color: blue;
+            }
+            #navbar{
+                background-color: rgb(181, 250, 108);
+            }
+            #navbar a{
+                 text-decoration: none;
+                 color: rgb(16, 16, 16);
+            }
+        </style>
+        </head>
+    <body>
+        <div id="div">&#128222 Contact-No : 040-23597777,email: response@harshafoods.com 
+        </div>
+        <h1 style="margin: 0;">WELCOME TO HOME FOODS</h1>
+        <h2 style="margin: 0;">This is CONTACT page</h2>
+        <nav id="navbar"><br><br>
+            <a href="{{ url_for('home') }}" style="margin-left: 400px;">Home page</a>
+            <a href="{{ url_for('about') }}" style="margin-left: 150px;">About us</a>
+            <a href="{{ url_for('product') }}" style="margin-left: 150px;">Product</a>
+            <a href="{{ url_for('contact') }}" style="margin-left: 150px;">Contact</a><br><br>
+        </nav><br><br>
+        <pre style="font-size: 20px;">
+                <b>Information</b>
+                &#9742 PHONE NUMBER   : <a href="tel:+916281240878" target="_blank">6281240878</a>
+                &#9993 EMAIL          : <a href="mailto:harshakummetha62@gmail.com" target="_blank">harshakummetha62@gmail.com</a>
+                &#128222 WHAT'S APP-NO : <a href="https://wa.me/916281240878?text=Hello" target="_blank">6281240878</a>
+                &#127760 INSTAGRAM     : <a href="https://instagram.com/na_me_is_harsha" target="_blank" >Instagram</a>
+                &#128187 FACEBOOK      : <a href="https://facebook.com/Harsha Vardhan" target="_blank">Facebook </a>
+        </pre><br><br><br>
+         <div id="dis" style="display: flex; align-items: center; gap:20px;">
+        <img src="{{ url_for('static', filename='images/pickle logo.png') }}" width="150" height="150" style="padding: 10px;">
+           <pre style="font-size: 20px;">
+                <b>Information</b>
+                &#9742 PHONE NUMBER   : <a href="tel:+916281240878" target="_blank">6281240878</a>
+                &#9993 EMAIL          : <a href="mailto:harshakummetha62@gmail.com" target="_blank">harshakummetha62@gmail.com</a>
+                &#128222 WHAT'S APP-NO : <a href="https://wa.me/916281240878?text=Hello" target="_blank">6281240878</a>
+                &#127760 INSTAGRAM     : <a href="https://instagram.com/na_me_is_harsha" target="_blank" >Instagram</a>
+                &#128187 FACEBOOK      : <a href="https://facebook.com/Harsha Vardhan" target="_blank">Facebook </a>
+            </pre>
+        </div>
+
+    </body>
+</html>

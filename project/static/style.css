@@ -1,0 +1,32 @@
+h1{
+    margin: 0px;
+    padding: 12px;
+    text-align: center;
+    background-color: rgb(241, 26, 26);
+    margin: 0;
+    color: white;
+}
+h2{
+    text-align: center;
+    background-color: rgb(246, 25, 25);
+    color: white;
+}
+a{
+    font-size: larger;
+}
+#navbar a:hover{
+    color: blue;
+}
+#navbar a:active{
+    color: blue;
+}
+#div{
+    margin: 0pn;
+    font-size: 20px;
+    background-color: rgb(240, 14, 14);
+    padding: 8px;
+    color: white;
+}
+img{
+    padding: 1px;
+}

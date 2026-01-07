@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks</title>
+    <style>
+        body {
+            background: linear-gradient(to top, rgb(255, 245, 157), rgb(255, 228, 97));
+            font-family: Arial, sans-serif;
+        }
+        #pos{
+            padding: 20px;
+            margin: 0;
+            background-color: aqua;
+
+        }
+        #head {
+            text-align: center;
+            text-decoration: underline green;
+            margin-top: 20px;
+        }
+        #searchBox {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+        .product-container {
+            display: flex;
+            gap: 40px;
+            margin-left: 200px;
+            margin-top: 100px;
+        }
+        .product {
+            background-color: white;
+            width: 250px;
+            height: 350px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 1s ease-out;
+        }
+        .product img {
+            width: 250px;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .add-btn {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div id="pos">
+       <h2 id="head">SNACKS</h2>
+       <input type="text" id="searchBox" placeholder="search pickles..." onkeyup="searchProduct()">
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Murukku&price=180&img=https://www.anandsweets.in/cdn/shop/products/1.butterchakli.jpg?v=1713442124&width=535"><img src="https://www.anandsweets.in/cdn/shop/products/1.butterchakli.jpg?v=1713442124&width=535"></a>
+            <p><strong>Murukku</strong></p>
+            <p>Rs. 180.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Murukku&price=180&img=https://www.anandsweets.in/cdn/shop/products/1.butterchakli.jpg?v=1713442124&width=535"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Mixture&price=150&img=https://www.anandsweets.in/cdn/shop/files/Madras_Mixture_FOP.png?v=1728374281&width=940"><img src="https://www.anandsweets.in/cdn/shop/files/Madras_Mixture_FOP.png?v=1728374281&width=940"></a>
+            <p><strong>Mixture</strong></p>
+            <p>Rs. 150.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Mixture&price=150&img=https://www.anandsweets.in/cdn/shop/files/Madras_Mixture_FOP.png?v=1728374281&width=940"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Kara Boondi&price=120&img=ttps://www.anandsweets.in/cdn/shop/files/KharaBoondi.png?v=1714978502&width=940"><img src="https://www.anandsweets.in/cdn/shop/files/KharaBoondi.png?v=1714978502&width=940"></a>
+            <p><strong>Kara Boondi</strong></p>
+            <p>Rs. 120.00 / 1 kg</p>
+            <a href="{{ url_for('order') }}?name=Kara Boondi&price=120&img=ttps://www.anandsweets.in/cdn/shop/files/KharaBoondi.png?v=1714978502&width=940"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Banana Chips&price=130&img=https://www.anandsweets.in/cdn/shop/files/BananaChips.jpg?v=1750749651&width=360"><img src="https://www.anandsweets.in/cdn/shop/files/BananaChips.jpg?v=1750749651&width=360"></a>
+            <p><strong>Banana Chips</strong></p>
+            <p>Rs. 130.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Banana Chips&price=130&img=https://www.anandsweets.in/cdn/shop/files/BananaChips.jpg?v=1750749651&width=360"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Ribbon Pakoda&price=150&img=https://www.anandsweets.in/cdn/shop/files/RibbonPakodaFOP.png?v=1716804858&width=493"><img src="https://www.anandsweets.in/cdn/shop/files/RibbonPakodaFOP.png?v=1716804858&width=493"></a>
+            <p><strong>Ribbon Pakoda</strong></p>
+            <p>Rs. 150.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Ribbon Pakoda&price=150&img=https://www.anandsweets.in/cdn/shop/files/RibbonPakodaFOP.png?v=1716804858&width=493"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Roasted Jowar Puff&price=170&img=https://www.anandsweets.in/cdn/shop/files/JowarPuff-Masala.png?v=1712119831&width=940"><img src="https://www.anandsweets.in/cdn/shop/files/JowarPuff-Masala.png?v=1712119831&width=940"></a>
+            <p><strong>Roasted Jowar Puff</strong></p>
+            <p>Rs. 170.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Roasted Jowar Puff&price=170&img=https://www.anandsweets.in/cdn/shop/files/JowarPuff-Masala.png?v=1712119831&width=940"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=MaidaMatar&price=230&img=https://www.anandsweets.in/cdn/shop/files/MaidaMatar.png?v=1713442477&width=940"><img src="https://www.anandsweets.in/cdn/shop/files/MaidaMatar.png?v=1713442477&width=940"></a>
+            <p><strong>MaidaMatar</strong></p>
+            <p>Rs. 230.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=MaidaMatar&price=230&img=https://www.anandsweets.in/cdn/shop/files/MaidaMatar.png?v=1713442477&width=940"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Namak Para&price=230&img=https://www.anandsweets.in/cdn/shop/files/LovelyNamakPara_d2fa7cb9-1206-4890-9eb6-4cfcda211b07.png?v=1713442471&width=940"><img src="https://www.anandsweets.in/cdn/shop/files/LovelyNamakPara_d2fa7cb9-1206-4890-9eb6-4cfcda211b07.png?v=1713442471&width=940"></a>
+            <p><strong>Namak Para / 500-grams</strong></p>
+            <p>Rs. 230.00</p>
+            <a href="{{ url_for('order') }}?name=Namak Para&price=230&img=https://www.anandsweets.in/cdn/shop/files/LovelyNamakPara_d2fa7cb9-1206-4890-9eb6-4cfcda211b07.png?v=1713442471&width=940"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Masala Cashew&price=400&img=https://www.anandsweets.in/cdn/shop/products/MASALAKAJU.png?v=1713442512&width=360"><img src="https://www.anandsweets.in/cdn/shop/products/MASALAKAJU.png?v=1713442512&width=360"></a>
+            <p><strong>Masala Cashew </strong></p>
+            <p>Rs. 400.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Masala Cashew&price=400&img=https://www.anandsweets.in/cdn/shop/products/MASALAKAJU.png?v=1713442512&width=360"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Ribbon Chakli&price=230&img=https://www.anandsweets.in/cdn/shop/files/RibbonChakli.png?v=1717409299&width=940"><img src="https://www.anandsweets.in/cdn/shop/files/RibbonChakli.png?v=1717409299&width=940"></a>
+            <p><strong>Ribbon Chakli</strong></p>
+            <p>Rs. 230.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Ribbon Chakli&price=230&img=https://www.anandsweets.in/cdn/shop/files/RibbonChakli.png?v=1717409299&width=940"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Potato Chips&price=170&img=https://www.anandsweets.in/cdn/shop/products/POTATOCHIPS.png?v=1717136856&width=990"><img src="https://www.anandsweets.in/cdn/shop/products/POTATOCHIPS.png?v=1717136856&width=990"></a>
+            <p><strong>Potato Chips</strong></p>
+            <p>Rs. 170.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Potato Chips&price=170&img=https://www.anandsweets.in/cdn/shop/products/POTATOCHIPS.png?v=1717136856&width=990"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+
+        <div class="product">
+            <a href="{{ url_for('order') }}?name=Chivda Mixture&price=160&img=https://www.anandsweets.in/cdn/shop/files/delhi-chivda.png?v=1702373673&width=990"><img src="https://www.anandsweets.in/cdn/shop/files/delhi-chivda.png?v=1702373673&width=990"></a>
+            <p><strong>Chivda Mixture</strong></p>
+            <p>Rs. 160.00 / 500-grams</p>
+            <a href="{{ url_for('order') }}?name=Chivda Mixture&price=160&img=https://www.anandsweets.in/cdn/shop/files/delhi-chivda.png?v=1702373673&width=990"><button class="add-btn">ADD TO CART</button></a>
+        </div>
+    </div>
+
+    <br><br>
+    <div style="text-align:center;">
+        <a href="{{ url_for('product') }}">GO TO PRODUCT PAGE</a>
+    </div>
+    <script>
+        function searchProduct() {
+            let input = document.getElementById("searchBox").value.toLowerCase();
+            let products = document.querySelectorAll(".product");
+
+            products.forEach(product => {
+                let productName = product.querySelector("p").textContent.toLowerCase();
+
+                if (productName.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
